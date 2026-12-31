@@ -1,31 +1,36 @@
 /*global __dirname*/
-var path = require('path');
-var webpack = require('webpack');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const path = require('path');
 
-module.exports = {
-  mode: 'development',
-  entry: './src/index.js',
-  output: {
-    path: path.join(__dirname, 'build'),
-    filename: 'generated-app.js'
-  },
-  resolve: {
-    extensions: ['.js', '.jsx']
-  },
-  plugins: [
-    new webpack.ProvidePlugin({
-      h: ['preact', 'h']
-    })
-  ],
-  module: {
-    rules: [
-      {
-        test: /\.jsx?$/,
-        exclude: /node_modules/,
-        use: {
-          loader: 'babel-loader'
+module.exports = (
+  {
+    mode: 'development',
+    entry: './src/index.ts',
+    devtool: 'source-map',
+    output: {
+      path: path.join(__dirname, 'build'),
+      filename: 'generated-app.js'
+    },
+    resolve: {
+      extensions: ['.ts', '.tsx', '.js']
+    },
+    module: {
+      rules: [
+        {
+          test: /\.tsx?$/,
+          exclude: /node_modules/,
+          use: {
+            loader: 'ts-loader'
+          }
+        },
+        {
+          test: /\.js$/,
+          exclude: /node_modules/,
+          use: {
+            loader: 'source-map-loader'
+          }
         }
-      }
-    ]
+      ]
+    }
   }
-};
+);

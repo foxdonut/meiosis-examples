@@ -1,6 +1,4 @@
 import { meiosisSetup } from 'meiosis-setup';
-import { MeiosisCell, MeiosisViewComponent } from 'meiosis-setup/types';
-import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { State } from './types';
 import { app } from './app';
