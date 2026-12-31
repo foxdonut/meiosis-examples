@@ -1,3 +1,3 @@
 module.exports = {
-  extends: ['foxdonut/with-react']
+  extends: ['foxdonut/with-typescript']
 };

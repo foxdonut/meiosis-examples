@@ -1,6 +1,9 @@
+import React from 'react';
+import { MeiosisCell } from 'meiosis-setup/types';
+import { State } from '../types';
 import { actions } from './actions';
 
-export const view = (cell) => (
+export const view = (cell: MeiosisCell<State>) => (
   <div>
     <div>Temperature: {cell.state.value}&deg;C</div>
     <div>
