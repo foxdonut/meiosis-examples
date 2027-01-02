@@ -43,5 +43,6 @@ export const view = (cell: MeiosisCell<State>) => (
       }}>Data 2</a>
     </div>
     {views[cell.state.page](cell)}
+    <pre className="mt-2">{JSON.stringify(cell.state, null, 2)}</pre>
   </div>
 );
