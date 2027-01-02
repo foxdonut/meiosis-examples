@@ -13,5 +13,26 @@ export const view = (cell: MeiosisCell<State>) => (
         Decrement
       </button>
     </div>
+    <div className="mb-2">
+      <a href="#" onClick={(evt) => {
+        evt.preventDefault();
+        cell.update({ page: 'home' });
+      }}>Home</a>
+      <span> | </span>
+      <a href="#" onClick={(evt) => {
+        evt.preventDefault();
+        cell.update({ page: 'login' });
+      }}>Login</a>
+      <span> | </span>
+      <a href="#" onClick={(evt) => {
+        evt.preventDefault();
+        cell.update({ page: 'data1' });
+      }}>Data 1</a>
+      <span> | </span>
+      <a href="#" onClick={(evt) => {
+        evt.preventDefault();
+        cell.update({ page: 'data2' });
+      }}>Data 2</a>
+    </div>
   </div>
 );
