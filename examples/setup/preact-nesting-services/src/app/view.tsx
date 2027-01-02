@@ -1,6 +1,14 @@
 import { MeiosisCell } from 'meiosis-setup/types';
-import { State } from '../types';
+import { PageKey, State } from '../types';
 import { actions } from './actions';
+
+const views: Record<PageKey, (cell: MeiosisCell<State>) => any> = {
+  home: (cell) => cell.nested.home.view(cell),
+  login: (cell) => cell.nested.login.view(cell,
+    (loggedInUser: string) => actions.onLogin(cell, loggedInUser)),
+  data1: (cell) => cell.nested.data1.view(cell, cell.state.loggedInUser),
+  data2: (cell) => cell.nested.data2.view(cell, cell.state.loggedInUser)
+};
 
 export const view = (cell: MeiosisCell<State>) => (
   <div>
@@ -13,7 +21,7 @@ export const view = (cell: MeiosisCell<State>) => (
         Decrement
       </button>
     </div>
-    <div className="mb-2">
+    <div className="mt-2 mb-2">
       <a href="#" onClick={(evt) => {
         evt.preventDefault();
         cell.update({ page: 'home' });
@@ -34,5 +42,6 @@ export const view = (cell: MeiosisCell<State>) => (
         cell.update({ page: 'data2' });
       }}>Data 2</a>
     </div>
+    {views[cell.state.page](cell)}
   </div>
 );
